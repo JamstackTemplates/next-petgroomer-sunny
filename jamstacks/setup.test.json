@@ -1,0 +1,28 @@
+{
+  "domain": "tilly-and-paws.example",
+  "values": {
+    "name": "Tilly & Paws Dog Parlour",
+    "timeZone": "Europe/London",
+    "description": "Gentle dog baths, hand-scissored coat trims and calm puppy introductions in Bristol — view clear prices by breed size and send an appointment enquiry.",
+    "headline": "Warm tubs. Happy hounds. Calm grooms for all coats.",
+    "introduction": "Check our coat-size chart, choose a gentle wash, tidy or full trim, and message our Clifton parlour — we’ll reply with a quiet tub time.",
+    "email": "hello@tillyandpaws.example",
+    "phone": "+44 117 496 0412",
+    "address": {
+      "streetAddress": "14 Regent Street, Clifton",
+      "addressLocality": "Bristol",
+      "addressRegion": "",
+      "postalCode": "BS8 4HG",
+      "addressCountry": "GB"
+    },
+    "hours": {
+      "monday": "09:00–17:30",
+      "tuesday": "09:00–17:30",
+      "wednesday": "09:00–17:30",
+      "thursday": "09:00–18:30",
+      "friday": "09:00–16:30",
+      "saturday": "",
+      "sunday": ""
+    }
+  }
+}

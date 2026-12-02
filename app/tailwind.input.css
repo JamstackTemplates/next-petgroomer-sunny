@@ -1,53 +1,135 @@
 @import 'tailwindcss';
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Sun-porch bath house palette:
+ * Light = morning porch (cream paper, glazed wall tiles, pool teal, marigold sun, coral stripes)
+ * Dark  = evening bath house (wet night tiles, warm hanging lamp glow, deep pool teal, bright foam)
+ */
 :root {
-  --bg: #f7f8fa;
-  --surface: #ffffff;
-  --text: #172033;
-  --muted: #526078;
-  --accent: #2457a7;
-  --accent-ink: #2457a7;
-  --on-accent: #ffffff;
-  --line: #c7cfdb;
-  --focus: #2457a7;
+  --bg: #FFF7E6;
+  --surface: #FFFDF7;
+  --text: #2B2118;
+  --muted: #6B5A48;
+  --accent: #0F6E6E;
+  --accent-ink: #0F6E6E;
+  --on-accent: #FFFFFF;
+  --sun: #FFC23C;
+  --sun-soft: #FFE49E;
+  --sun-ink: #2B2118;
+  --coral: #E8664A;
+  --tile: #CFEAE6;
+  --tile-deep: #B5DDD8;
+  --tile-sheen: rgba(255, 255, 255, 0.52);
+  --sun-glow: rgba(255, 194, 60, 0.24);
+  --line: #E9DCC3;
+  --grout: #B4D4CF;
+  --brass: #C89738;
+  --wood: #B97E4B;
+  --foam: #FFFFFF;
+  --footer-bg: #0D5858;
+  --footer-surface: #0A4646;
+  --footer-ink: #FFF7E6;
+  --footer-muted: #CFEAE6;
+  --footer-line: #1E7474;
+  --focus: #0F6E6E;
   --map-filter: none;
   color-scheme: light;
 }
+
 @media (prefers-color-scheme: dark) {
- :root:not(.light) {
-  --bg: #141923;
-  --surface: #1e2633;
-  --text: #f1f5fa;
-  --muted: #b5c2d5;
-  --accent: #2457a7;
-  --accent-ink: #a9cbff;
-  --on-accent: #ffffff;
-  --line: #61708a;
-  --focus: #a9cbff;
-  --map-filter: grayscale(.4) brightness(.8);
-  color-scheme: dark;
- }
+  :root:not(.light) {
+    --bg: #13222B;
+    --surface: #1B2E39;
+    --text: #F6EEDD;
+    --muted: #B9C3C4;
+    --accent: #137C77;
+    --accent-ink: #7EE0D6;
+    --on-accent: #FFFFFF;
+    --sun: #F2B233;
+    --sun-soft: #C99846;
+    --sun-ink: #13222B;
+    --coral: #E07A5F;
+    --tile: #24414A;
+    --tile-deep: #1D353D;
+    --tile-sheen: rgba(126, 224, 214, 0.08);
+    --sun-glow: rgba(242, 178, 51, 0.16);
+    --line: #2E4651;
+    --grout: #2F535E;
+    --brass: #D9AA4C;
+    --wood: #9E6A3D;
+    --foam: #DCF2F0;
+    --footer-bg: #0B161D;
+    --footer-surface: #12222C;
+    --footer-ink: #F6EEDD;
+    --footer-muted: #B9C3C4;
+    --footer-line: #243C47;
+    --focus: #F2B233;
+    --map-filter: grayscale(.3) brightness(.8) contrast(1.05);
+    color-scheme: dark;
+  }
 }
+
 :root.dark {
-  --bg: #141923;
-  --surface: #1e2633;
-  --text: #f1f5fa;
-  --muted: #b5c2d5;
-  --accent: #2457a7;
-  --accent-ink: #a9cbff;
-  --on-accent: #ffffff;
-  --line: #61708a;
-  --focus: #a9cbff;
-  --map-filter: grayscale(.4) brightness(.8);
+  --bg: #13222B;
+  --surface: #1B2E39;
+  --text: #F6EEDD;
+  --muted: #B9C3C4;
+  --accent: #137C77;
+  --accent-ink: #7EE0D6;
+  --on-accent: #FFFFFF;
+  --sun: #F2B233;
+  --sun-soft: #C99846;
+  --sun-ink: #13222B;
+  --coral: #E07A5F;
+  --tile: #24414A;
+  --tile-deep: #1D353D;
+  --tile-sheen: rgba(126, 224, 214, 0.08);
+  --sun-glow: rgba(242, 178, 51, 0.16);
+  --line: #2E4651;
+  --grout: #2F535E;
+  --brass: #D9AA4C;
+  --wood: #9E6A3D;
+  --foam: #DCF2F0;
+  --footer-bg: #0B161D;
+  --footer-surface: #12222C;
+  --footer-ink: #F6EEDD;
+  --footer-muted: #B9C3C4;
+  --footer-line: #243C47;
+  --focus: #F2B233;
+  --map-filter: grayscale(.3) brightness(.8) contrast(1.05);
   color-scheme: dark;
+}
+
+/* Light/dark paired hero artwork switching (works with both media preference and manual toggle) */
+.hero-art-light {
+  display: block;
+}
+.hero-art-dark {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .hero-art-light {
+    display: none;
+  }
+  :root:not(.light) .hero-art-dark {
+    display: block;
+  }
+}
+:root.dark .hero-art-light {
+  display: none;
+}
+:root.dark .hero-art-dark {
+  display: block;
 }
 
 @theme {
   --color-*: initial;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --radius-ui: .375rem;
+  --font-display: "Bagel Fat One", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Figtree Variable", "Figtree", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius-ui: .75rem;
 }
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -56,8 +138,24 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-on-accent: var(--on-accent);
+  --color-sun: var(--sun);
+  --color-sun-soft: var(--sun-soft);
+  --color-sun-ink: var(--sun-ink);
+  --color-coral: var(--coral);
+  --color-tile: var(--tile);
+  --color-tile-deep: var(--tile-deep);
   --color-line: var(--line);
+  --color-grout: var(--grout);
+  --color-brass: var(--brass);
+  --color-wood: var(--wood);
+  --color-foam: var(--foam);
+  --color-footer-bg: var(--footer-bg);
+  --color-footer-surface: var(--footer-surface);
+  --color-footer-ink: var(--footer-ink);
+  --color-footer-muted: var(--footer-muted);
+  --color-footer-line: var(--footer-line);
 }
+
 :root {
   --measure: 42rem;
   --jamstacks-font-family: var(--font-sans);
@@ -78,35 +176,274 @@
   --jamstacks-toggle-dark-background: var(--surface);
   --jamstacks-toggle-focus-color: var(--focus);
 }
+
 @layer base {
-  html { background: var(--bg); color: var(--text); font-family: var(--font-sans); scroll-padding-top: 1.5rem; }
-  body { margin: 0; line-height: 1.6; }
-  main { min-height: 65vh; }
-  a { text-underline-offset: .2em; }
-  a:hover { text-decoration: underline; }
-  button { cursor: pointer; }
-  :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
-  [aria-current="page"] { text-decoration: underline; }
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    scroll-padding-top: 2rem;
+  }
+  body {
+    margin: 0;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  main {
+    min-height: 65vh;
+  }
+  a {
+    text-underline-offset: .2em;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+  }
+  [aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 2.5px;
+    text-decoration-color: var(--coral);
+  }
 }
-@utility wrap { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+
+@utility wrap {
+  width: min(100% - 2rem, 74rem);
+  margin-inline: auto;
+}
+
 @layer components {
-  .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .6rem 1.2rem; border: 1px solid var(--accent); border-radius: var(--radius-ui); background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
-  .button:hover { text-decoration: underline; }
-  .button-quiet { background: var(--surface); color: var(--accent-ink); border-color: var(--line); }
-  .text-link { color: var(--accent-ink); text-decoration: underline; }
-  .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .skip-link { position: absolute; left: 1rem; top: -8rem; padding: .75rem; z-index: 200; background: var(--surface); }
-  .skip-link:focus { top: 1rem; }
+  .font-display-face {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 2.85rem;
+    padding: .68rem 1.4rem;
+    border: 2.5px solid var(--text);
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 3px 0 var(--text);
+    transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  }
+  .button:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 0 var(--text);
+  }
+  .button:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 var(--text);
+  }
+  .button-quiet {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--text);
+  }
+  .button-sun {
+    background: var(--sun);
+    color: var(--sun-ink);
+    border-color: var(--text);
+  }
+  .text-link {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  .eyebrow {
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+  }
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -8rem;
+    padding: .75rem 1rem;
+    z-index: 200;
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid var(--text);
+    border-radius: var(--radius-ui);
+    font-weight: 700;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* Sun-porch glazed ceramic & tactile paper textures */
+  .bg-tile-wall {
+    background-color: var(--tile);
+    background-image:
+      linear-gradient(to right, var(--grout) 1.5px, transparent 1.5px),
+      linear-gradient(to bottom, var(--grout) 1.5px, transparent 1.5px),
+      linear-gradient(135deg, var(--tile-sheen) 0%, transparent 48%);
+    background-size: 44px 44px, 44px 44px, 44px 44px;
+  }
+  .bg-tile-faint {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 68% 60% at 18% 18%, var(--sun-glow) 0%, transparent 72%),
+      linear-gradient(to right, color-mix(in srgb, var(--line) 68%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--line) 68%, transparent) 1px, transparent 1px);
+    background-size: 100% 100%, 44px 44px, 44px 44px;
+  }
+  .bg-tile-surface {
+    background-color: var(--surface);
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--line) 75%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--line) 75%, transparent) 1px, transparent 1px),
+      linear-gradient(135deg, var(--tile-sheen) 0%, transparent 45%);
+    background-size: 40px 40px, 40px 40px, 40px 40px;
+  }
+  .bg-cream-paper {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(color-mix(in srgb, var(--line) 60%, transparent) 1px, transparent 1px),
+      radial-gradient(ellipse 55% 45% at 88% 15%, var(--sun-glow) 0%, transparent 70%);
+    background-size: 22px 22px, 100% 100%;
+  }
+  .bg-towel-stripe {
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--bg) 0 28px,
+      color-mix(in srgb, var(--coral) 14%, var(--bg)) 28px 54px,
+      var(--bg) 54px 60px,
+      color-mix(in srgb, var(--accent) 10%, var(--bg)) 60px 68px
+    );
+  }
+  .bg-towel-stripe-sun {
+    background-image:
+      radial-gradient(ellipse 60% 90% at 85% 20%, var(--sun-glow) 0%, transparent 70%),
+      repeating-linear-gradient(
+        90deg,
+        var(--bg) 0 28px,
+        color-mix(in srgb, var(--sun) 22%, var(--bg)) 28px 56px
+      );
+  }
+  .bg-footer-tile {
+    background-color: var(--footer-bg);
+    background-image:
+      linear-gradient(to right, var(--footer-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--footer-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Laundry ticket hover swing & perforated side notches */
+  .laundry-ticket {
+    position: relative;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+    transform-origin: top center;
+  }
+  .laundry-ticket:hover {
+    transform: rotate(0deg) translateY(-5px);
+    box-shadow: 0 10px 0 var(--text);
+  }
+  .ticket-notch-left,
+  .ticket-notch-right {
+    position: absolute;
+    top: 3.15rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 2.5px solid var(--text);
+  }
+  .ticket-notch-left {
+    left: -0.6rem;
+    clip-path: inset(0 0 0 46%);
+  }
+  .ticket-notch-right {
+    right: -0.6rem;
+    clip-path: inset(0 46% 0 0);
+  }
+
+  /* Folded towel details/summary */
+  .towel-faq summary {
+    list-style: none;
+  }
+  .towel-faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .towel-faq[open] .towel-chevron {
+    transform: rotate(180deg);
+  }
 }
-.map iframe { width: 100%; min-height: 20rem; border: 0; filter: var(--map-filter); }
-.enquiry__host { display: block; }
-.enquiry__status { margin-top: 1rem; color: var(--muted); }
-.enquiry[data-state="present"] > .enquiry__status { display: none; }
+
+@keyframes bubble-float {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  50% { transform: translateY(-8px) translateX(3px); }
+}
+@keyframes dog-hop {
+  0%, 100% { transform: translateY(0px); }
+  45% { transform: translateY(-6px); }
+}
+
+.anim-bubble {
+  animation: bubble-float 4.4s ease-in-out infinite;
+}
+.anim-bubble-slow {
+  animation: bubble-float 6.2s ease-in-out infinite;
+  animation-delay: -2.1s;
+}
+.anim-dog-hop {
+  animation: dog-hop 420ms ease-out 1;
+}
+
+.map iframe {
+  width: 100%;
+  min-height: 20rem;
+  border: 0;
+  filter: var(--map-filter);
+}
+.enquiry__host {
+  display: block;
+}
+.enquiry__status {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+.enquiry[data-state="present"] > .enquiry__status {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
+
 @media print {
-  nav, .skip-link, .enquiry, button { display: none !important; }
-  html { background: white; color: black; }
-  a { color: inherit; }
+  nav, .skip-link, .enquiry, button, .print-hide {
+    display: none !important;
+  }
+  html, body {
+    background: white !important;
+    color: black !important;
+  }
+  .bg-tile-wall, .bg-tile-faint, .bg-tile-surface, .bg-cream-paper, .bg-towel-stripe, .bg-towel-stripe-sun, .bg-footer-tile {
+    background: white !important;
+    background-image: none !important;
+  }
+  a {
+    color: inherit !important;
+  }
 }

@@ -17,10 +17,13 @@ The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cle
 
 ## Structure and content
 
-`content/business.ts` holds the starter's shared business details and sample copy. When building a
-site, write page-specific copy directly in the route's `app/**/page.tsx` as JSX children of named React
-components. Put headings, calls to action, labels and captions in page order. Backing components
-own the semantic markup, Tailwind styles, accessibility and behavior.
+File ownership for this site:
+- `site.config.json` owns the public display name (`name`), meta description (`description`), `domain`, IANA `timeZone` (`America/Los_Angeles`) and Jamstacks form ID (`jamstacks.siteId`). Read `site.name` everywhere the business name appears; do not hardcode it in components or artwork.
+- `content/business.ts` owns the top-level setup literals (`headline`, `introduction`, `publicEmail`, `publicPhone`, `mapAddress`, `openingSchedule`) bound by `jamstacks/setup.json`, plus last drop-off note and Contact enquiry copy.
+- `content/grooming.ts` owns coat sizes, Wash/Tidy/Full Groom packages (prices, durations, availability) and add-ons.
+- `content/puppies.ts` owns the three puppy intro visits and their availability.
+- `app/**/page.tsx` owns page-specific headings, prose, FAQ answers and calls to action verbatim as JSX children of named React components.
+- `lib/structured-data.ts` derives `LocalBusiness` JSON-LD (including `priceRange` and `hasOfferCatalog`) from `site.config.json`, `content/business.ts` and `content/grooming.ts`.
 
 Write visible copy verbatim. The Jamstacks editor finds the source of text clicked in the live preview
 by searching for that text, so every word a visitor reads must appear literally in one place, as JSX

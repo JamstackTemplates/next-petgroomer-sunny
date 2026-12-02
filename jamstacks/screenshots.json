@@ -1,0 +1,22 @@
+{
+  "templateId": "next-petgroomer-sunny",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fullPage": false,
+  "captures": [
+    {
+      "mode": "light",
+      "sha256": "ed0c6a483c880640bcab70aa0af4a2c87f2825b73ab1d8521c6c39ccee0d20e6",
+      "file": "jamstacks/home-light.jpg",
+      "bytes": 266090
+    },
+    {
+      "mode": "dark",
+      "sha256": "c4d30ca6cf42732af5dc7c66ea11f183537d6140779f5898bf68a52fb7560875",
+      "file": "jamstacks/home-dark.jpg",
+      "bytes": 257724
+    }
+  ]
+}
